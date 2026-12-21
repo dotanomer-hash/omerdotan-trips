@@ -4,7 +4,10 @@
     var list; try { list = JSON.parse(box.getAttribute("data-gallery")); } catch (e) { return; }
     if (!list || !list.length) return;
     var note = box.parentNode.querySelector(".jetpack-slideshow-noscript"); if (note) note.style.display = "none";
-    box.style.cssText += ";position:relative;overflow:hidden;background:#222;width:100%;aspect-ratio:4/3;height:auto;border-radius:6px";
+    // WordPress's own slideshow CSS gives the box a 20px border and an uneven padding (30px top, ~150px bottom):
+    // that pushed the picture off-centre. The box is ours now: no padding, no border, the picture centred in it.
+    box.style.cssText += ";position:relative!important;overflow:hidden;background:#222!important;box-sizing:border-box!important;" +
+      "width:100%!important;height:auto!important;aspect-ratio:4/3;padding:0!important;border:0!important;margin:0 0 10px!important;border-radius:6px";
     var imgs = list.map(function (it, i) {
       var im = document.createElement("img");
       im.src = it.src; im.alt = it.alt || it.title || ""; im.loading = i ? "lazy" : "eager";
